@@ -1,0 +1,44 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Preventivatore-Olivi-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+*** Add File: /workspace/scratch/f965d763283b/PreventivatoreOliviApp/README.md
+# Preventivatore Olivi — Android
+
+App Android offline per preparare, archiviare e stampare preventivi di potatura degli olivi.
+
+## Funzioni
+
+- percorso guidato Cliente → Piante → Tempi → Costi → Riepilogo → Archivio;
+- controllo della resa oraria e suggerimento del prezzo minimo per pianta;
+- calcolo automatico di giornate e tempi accessori;
+- archivio locale con stati salvato, inviato, accettato, rifiutato e modificato;
+- stampa e condivisione del preventivo in PDF tramite il servizio di stampa Android;
+- funzionamento completamente offline.
+
+## Compilazione
+
+Aprire il progetto con Android Studio oppure eseguire il workflow GitHub Actions incluso. L'APK debug viene prodotto in `app/build/outputs/apk/debug/app-debug.apk`.
+
+Requisiti: JDK 17, Android SDK 35 e Gradle 8.9.
