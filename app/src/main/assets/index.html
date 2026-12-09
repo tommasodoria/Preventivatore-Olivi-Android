@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Preventivatore Potatura Olivi</title>
+  <style>
+    :root{--green:#214f3b;--green2:#2f6b50;--olive:#8a9145;--cream:#f6f2e7;--paper:#fffdf8;--ink:#17211b;--muted:#667169;--line:#d8ddd8;--warn:#9b5c14;--bad:#9d2f2f;--good:#1d6b3f;--shadow:0 12px 35px rgba(27,58,43,.12)}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(145deg,#edf2eb,#f8f3e7 55%,#e8eee8);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+    header{background:linear-gradient(120deg,var(--green),#17392c);color:white;padding:25px 20px 34px;position:relative;overflow:hidden}
+    header:after{content:"";position:absolute;width:270px;height:270px;border:50px solid rgba(255,255,255,.05);border-radius:50%;right:-100px;top:-130px}
+    header .inner,main{max-width:1180px;margin:auto} h1{margin:0;font:700 clamp(25px,4vw,39px)/1.1 Georgia,serif} header p{margin:8px 0 0;color:#dce9df;max-width:680px}
+    main{padding:0 16px 40px;margin-top:-18px;position:relative}.grid{display:grid;grid-template-columns:1.55fr .85fr;gap:18px}.card{background:var(--paper);border:1px solid rgba(33,79,59,.12);border-radius:18px;box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+    h2{font:700 21px Georgia,serif;color:var(--green);margin:0 0 15px}.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.fields.three{grid-template-columns:repeat(3,1fr)} label{display:block;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.03em;margin-bottom:5px;text-transform:uppercase}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:white;color:var(--ink);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(47,107,80,.11)} textarea{resize:vertical;min-height:74px}
+    .table-wrap{overflow:hidden;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;table-layout:fixed}th{background:#edf2ed;color:var(--green);font-size:12px;text-align:left;padding:10px}th:first-child{width:42%}th:nth-child(2),th:nth-child(3),th:nth-child(4){width:13%}th:nth-child(5){width:14%}th:last-child{width:5%}td{border-top:1px solid var(--line);padding:8px;vertical-align:middle;overflow-wrap:anywhere}td input,td select{padding:8px;min-width:0}.num{width:100%}.money{font-weight:800;text-align:right;white-space:nowrap}.hint{font-size:12px;color:var(--muted);margin:8px 2px 0}
+    button{border:0;border-radius:11px;padding:10px 14px;font-weight:750;cursor:pointer;font:inherit;transition:.15s}.primary{background:var(--green);color:white}.primary:hover{background:#163d2d}.secondary{background:#e8efe9;color:var(--green)}.danger{background:#fae8e4;color:#8f2f2a;padding:8px 10px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+    .summary{position:sticky;top:14px}.totalbox{background:linear-gradient(135deg,var(--green),#2c694d);color:white;border-radius:16px;padding:18px}.totalbox small{color:#d8e6dc}.grand{font:700 38px Georgia,serif;margin:4px 0 13px}.line{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.13)}.line:last-child{border:0}
+    .rate{margin-top:13px;border-radius:13px;padding:13px;background:#edf5ef;border:1px solid #cfe0d3}.rate strong{display:block;font-size:23px}.rate.good{color:var(--good)}.rate.bad{color:var(--bad);background:#fff0eb;border-color:#efc9bd}.rate.warn{color:var(--warn);background:#fff7e6;border-color:#ecd8ab}
+    .bar{height:8px;background:#dfe7df;border-radius:10px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:currentColor;width:0;transition:.25s}.pill{display:inline-block;background:#e8efe9;color:var(--green);border-radius:20px;padding:4px 9px;font-size:12px;font-weight:700;margin-bottom:9px}.note{background:#f4efe2;border-left:4px solid var(--olive);padding:11px 12px;border-radius:0 9px 9px 0;font-size:13px;color:#565744;margin-top:13px}
+    .check{display:flex;gap:8px;align-items:center;margin-top:10px}.check input{width:auto}.check label{margin:0;text-transform:none;font-size:14px;letter-spacing:0;color:var(--ink)}
+    .quote-preview{white-space:pre-wrap;background:#f7f8f5;border:1px solid var(--line);border-radius:11px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:270px;overflow:auto}
+    .archive-list{display:grid;gap:10px;margin-top:12px}.archive-empty{padding:18px;text-align:center;color:var(--muted);background:#f7f8f5;border-radius:11px}.archive-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafbf8}.archive-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.archive-title{font-weight:800;color:var(--green)}.archive-sub{font-size:12px;color:var(--muted);margin:3px 0 9px}.archive-actions{display:flex;gap:7px;flex-wrap:wrap}.archive-actions button{padding:7px 10px;font-size:12px}.archive-status{width:auto;min-width:120px;padding:6px 8px;font-size:12px}.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--olive)}
+    .wizard-tabs{max-width:980px;margin:0 auto 18px;background:rgba(255,253,248,.96);border:1px solid rgba(33,79,59,.13);box-shadow:var(--shadow);border-radius:16px;padding:9px;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.wizard-tab{background:transparent;color:var(--muted);padding:10px 6px;border:1px solid transparent;font-size:12px}.wizard-tab span{display:block;margin:auto auto 4px;width:25px;height:25px;line-height:25px;border-radius:50%;background:#e8efe9;color:var(--green);font-weight:850}.wizard-tab.active{background:#edf4ee;color:var(--green);border-color:#d3e2d6}.wizard-tab.active span{background:var(--green);color:white}.grid.wizard{display:grid;grid-template-columns:minmax(0,1fr);max-width:980px;margin:auto}.wizard>section,.wizard>aside{display:contents}.step-panel{display:none;animation:stepIn .2s ease}.step-panel.active{display:block}.wizard .summary{position:static}.wizard-controls{max-width:980px;margin:-5px auto 22px;display:flex;justify-content:space-between;gap:10px}.wizard-controls button{min-width:120px}.step-caption{color:var(--muted);margin:-7px 0 18px;font-size:14px}@keyframes stepIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:3px 15px 28px}.only-print{display:none}.print-document{font-family:Arial,sans-serif;color:#17211b}.print-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--green);padding-bottom:14px;margin-bottom:22px}.print-title{font:700 29px Georgia,serif;color:var(--green);margin:0}.print-meta{display:grid;grid-template-columns:130px 1fr;gap:6px 15px;margin-bottom:22px}.print-meta b{color:var(--green)}.print-table{width:100%;border-collapse:collapse;table-layout:auto}.print-table th,.print-table td{padding:10px 8px;border-bottom:1px solid #ccd5ce}.print-table th{background:#edf2ed}.print-totals{width:330px;margin:22px 0 22px auto}.print-total{font-size:19px;border-top:2px solid var(--green);padding-top:9px}.print-notes{margin-top:24px;padding:14px;background:#f4f6f2;border-left:4px solid var(--green)}
+    @media(max-width:850px){.grid{grid-template-columns:1fr}.summary{position:static}.fields.three{grid-template-columns:1fr 1fr}}
+    @media(max-width:700px){body{overflow-x:hidden}main{padding-left:10px;padding-right:10px}.grid{grid-template-columns:minmax(0,1fr)}.card{min-width:0}.wizard-tabs{grid-template-columns:repeat(3,1fr);border-radius:13px}.wizard-tab{padding:7px 4px}.wizard-tab span{display:inline-block;margin:0 5px 0 0;width:21px;height:21px;line-height:21px}.table-wrap{border:0;overflow:visible}table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{background:#f8faf7;border:1px solid var(--line);border-radius:13px;margin-bottom:12px;padding:8px}td{display:grid;grid-template-columns:minmax(105px,38%) minmax(0,62%);align-items:center;border:0;border-bottom:1px solid #e1e6e1;padding:8px 4px;gap:7px}td:last-child{border:0;display:flex;justify-content:flex-end}td:before{content:attr(data-label);font-size:11px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.02em}.money{text-align:left}.tipo{max-width:100%}.hint{grid-column:2}.num{width:100%;max-width:none}.summary{position:static}}
+    @media(max-width:560px){header{padding:21px 16px 31px}.card{padding:15px;border-radius:14px}.fields,.fields.three{grid-template-columns:1fr}.grand{font-size:33px}.actions button{flex:1}.quote-preview{font-size:12px}}
+    @page{size:A4;margin:16mm}
+    @media print{body{background:white;font-size:12px}body>header,main,.no-print,footer{display:none!important}.only-print{display:block!important}.print-document{display:block!important}.print-table{display:table!important}.print-table thead{display:table-header-group!important}.print-table tbody{display:table-row-group!important}.print-table tr{display:table-row!important}.print-table th,.print-table td{display:table-cell!important}.print-table td:before{display:none!important}}
+  </style>
+</head>
+<body>
+<header><div class="inner"><h1>Preventivatore Potatura Olivi</h1><p>Calcola il prezzo per oliveti e giardini, controlla la resa oraria e prepara un preventivo chiaro per il cliente.</p></div></header>
+<main>
+  <nav class="wizard-tabs no-print" aria-label="Sezioni del preventivo">
+    <button class="wizard-tab active" data-goto="1"><span>1</span>Cliente</button><button class="wizard-tab" data-goto="2"><span>2</span>Piante</button><button class="wizard-tab" data-goto="3"><span>3</span>Tempi</button><button class="wizard-tab" data-goto="4"><span>4</span>Costi</button><button class="wizard-tab" data-goto="5"><span>5</span>Riepilogo</button><button class="wizard-tab" data-goto="6"><span>6</span>Archivio</button>
+  </nav>
+  <div class="grid wizard">
+    <section>
+      <div class="card step-panel active" data-step="1">
+        <h2>Dati del preventivo</h2>
+        <p class="step-caption">Inserisci i riferimenti del cliente e lo stato interno del preventivo.</p>
+        <div class="fields three">
+          <div><label>Cliente</label><input id="cliente" placeholder="Nome cliente"></div>
+          <div><label>Numero di telefono</label><input id="telefono" type="tel" placeholder="Solo se disponibile"></div>
+          <div><label>Email</label><input id="email" type="email" placeholder="Solo se disponibile"></div>
+          <div><label>Località</label><input id="luogo" placeholder="Comune / località"></div>
+          <div><label>Data</label><input id="data" type="date"></div>
+          <div><label>Stato preventivo</label><select id="stato"><option value="salvato">Solo salvato</option><option value="inviato">Inviato</option><option value="accettato">Accettato</option><option value="rifiutato">Rifiutato</option><option value="modificato">Modificato</option></select></div>
+        </div>
+      </div>
+
+      <div class="card step-panel" data-step="2">
+        <h2>Piante da potare</h2>
+        <p class="step-caption">Aggiungi uno o più gruppi di olivi con quantità, prezzo e tempo previsto.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Tipo di pianta/intervento</th><th>N.</th><th>€/pianta</th><th>Min/pianta</th><th>Totale</th><th></th></tr></thead>
+          <tbody id="righe"></tbody>
+        </table></div>
+        <p class="hint">Il prezzo proposto parte dal centro della fascia concordata. Modificalo liberamente dopo il sopralluogo.</p>
+        <div class="actions no-print"><button class="secondary" id="aggiungi">＋ Aggiungi gruppo</button></div>
+      </div>
+
+      <div class="card step-panel" data-step="3">
+        <h2>Calcolo dei tempi accessori</h2>
+        <p class="step-caption">Definisci le ore giornaliere e le attività che si ripetono per ogni giornata.</p>
+        <div class="fields three">
+          <div><label>Ore massime di potatura al giorno</label><input id="oreGiornaliere" type="number" min="0.5" step="0.5" placeholder="Inserisci"></div>
+          <div><label>Giorni di lavoro calcolati</label><input id="giorniLavoro" type="number" readonly></div>
+          <div><label>Ore accessorie calcolate</label><input id="accessorieCalcolate" type="number" readonly></div>
+          <div><label>Viaggio A/R per giorno (min)</label><input id="viaggioMin" type="number" min="0" step="5" placeholder="Inserisci"></div>
+          <div><label>Carico e preparazione/giorno (min)</label><input id="preparazioneMin" type="number" min="0" step="5" placeholder="Inserisci"></div>
+          <div><label>Pause per giorno (min)</label><input id="pauseMin" type="number" min="0" step="5" placeholder="Inserisci"></div>
+          <div><label>Rifornimento/manutenzione/giorno (min)</label><input id="manutenzioneMin" type="number" min="0" step="5" placeholder="Inserisci"></div>
+          <div><label>Sistemazione finale/giorno (min)</label><input id="chiusuraMin" type="number" min="0" step="5" placeholder="Inserisci"></div>
+        </div>
+        <p class="hint">Le voci “per giorno” vengono moltiplicate automaticamente per i giorni necessari.</p>
+        <div class="table-wrap" style="margin-top:12px"><table>
+          <thead><tr><th>Altra voce accessoria</th><th>Minuti</th><th>Frequenza</th><th>Totale</th><th></th></tr></thead>
+          <tbody id="righeAccessorie"></tbody>
+        </table></div>
+        <div class="actions no-print"><button class="secondary" id="aggiungiAccessoria">＋ Aggiungi altra voce</button></div>
+      </div>
+
+      <div class="card step-panel" data-step="4">
+        <h2>Servizi e correzioni</h2>
+        <p class="step-caption">Completa la gestione delle ramaglie e le eventuali variazioni economiche.</p>
+        <div class="fields three">
+          <div><label>Ramaglie / pianta</label><select id="ramaglie"><option value="">Seleziona gestione</option><option value="0">Lasciate sul posto — 0 €</option><option value="5">Raccolta/accatastamento — 5 €</option><option value="8">Raccolta impegnativa — 8 €</option><option value="10">Trinciatura indicativa — 10 €</option></select></div>
+          <div><label>Trasferta (€)</label><input id="trasferta" type="number" min="0" step="5" placeholder="Inserisci"></div>
+          <div><label>Altri costi (€)</label><input id="altri" type="number" min="0" step="5" placeholder="Inserisci"></div>
+          <div><label>Sconto (€)</label><input id="sconto" type="number" min="0" step="5" placeholder="Inserisci"></div>
+          <div><label>Obiettivo minimo €/h</label><input id="obiettivo" type="number" min="1" step="5" placeholder="Inserisci"></div>
+        </div>
+        <div class="check"><input id="iva" type="checkbox"><label for="iva">Mostra anche IVA ordinaria 22% (solo confronto/fatturazione applicabile)</label></div>
+        <div class="check"><input id="pendenza" type="checkbox"><label for="pendenza">Terreno difficile o forte pendenza: maggiorazione 20%</label></div>
+      </div>
+
+      <div class="card step-panel" data-step="4">
+        <h2>Note e condizioni</h2>
+        <textarea id="note" placeholder="Inserisci eventuali condizioni e note per il cliente"></textarea>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card summary step-panel" data-step="5">
+        <span class="pill" id="numeroPrev"></span>
+        <div class="totalbox">
+          <small>TOTALE PREVENTIVO</small><div class="grand" id="totale">0,00 €</div>
+          <div class="line"><span>Potatura</span><b id="totPotatura">0,00 €</b></div>
+          <div class="line"><span>Servizi/correzioni</span><b id="totExtra">0,00 €</b></div>
+          <div class="line" id="rigaIva" hidden><span>IVA 22%</span><b id="totIva">0,00 €</b></div>
+          <div class="line"><span>Piante totali</span><b id="totPiante">0</b></div>
+          <div class="line"><span>Tempo totale stimato</span><b id="totOre">0 h</b></div>
+        </div>
+        <div class="rate" id="rateBox"><span>Resa oraria stimata</span><strong id="resa">0,00 €/h</strong><small id="rateMsg">Inserisci almeno un gruppo di piante.</small><div class="bar"><i id="rateBar"></i></div></div>
+        <div class="note" id="consiglio">Il controllo orario usa l'imponibile prima dell'eventuale IVA e comprende le ore accessorie indicate.</div>
+        <div class="actions no-print">
+          <button class="primary" id="stampa">Stampa / PDF</button>
+          <button class="secondary" id="copia">Copia testo</button>
+          <button class="secondary" id="salva">Salva preventivo</button>
+          <button class="secondary" id="azzera">Nuovo</button>
+        </div>
+      </div>
+      <div class="card step-panel" data-step="5">
+        <h2>Testo pronto</h2><div class="quote-preview" id="anteprima"></div>
+      </div>
+      <div class="card no-print step-panel" data-step="6">
+        <h2>Archivio preventivi</h2>
+        <div class="fields">
+          <div><label>Cerca</label><input id="cercaArchivio" placeholder="Cliente, località o numero"></div>
+          <div><label>Filtra per stato</label><select id="filtroStato"><option value="">Tutti gli stati</option><option value="salvato">Solo salvati</option><option value="inviato">Inviati</option><option value="accettato">Accettati</option><option value="rifiutato">Rifiutati</option><option value="modificato">Modificati</option></select></div>
+        </div>
+        <div id="archivio" class="archive-list"></div>
+      </div>
+    </aside>
+  </div>
+  <div class="wizard-controls no-print"><button class="secondary" id="indietro">← Indietro</button><button class="primary" id="avanti">Avanti →</button></div>
+</main>
+<section id="printQuote" class="print-document only-print"></section>
+<footer>Le stime vanno confermate con sopralluogo e prova dei tempi su alcune piante rappresentative.</footer>
+
+<script>
+const categorie={
+  "OLIVETO — allevamento":{min:5,max:8,prezzo:7,minuti:7},
+  "OLIVETO — adulti mantenuti":{min:10,max:12,prezzo:11,minuti:11},
+  "OLIVETO — trascurati":{min:15,max:18,prezzo:17,minuti:17},
+  "OLIVETO — riforma semplice":{min:20,max:25,prezzo:23,minuti:23},
+  "OLIVETO — riforma complicata":{min:30,max:35,prezzo:33,minuti:33},
+  "GIARDINO — potatura semplice":{min:15,max:20,prezzo:18,minuti:22},
+  "GIARDINO — non potati da anni":{min:25,max:30,prezzo:28,minuti:35},
+  "GIARDINO — grandi, apertura accurata":{min:40,max:50,prezzo:45,minuti:45},
+  "GIARDINO — riforma grande":{min:55,max:70,prezzo:60,minuti:65},
+  "PERSONALIZZATO":{min:0,max:0,prezzo:0,minuti:0}
+};
+const euro=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const num=id=>Number(document.getElementById(id).value)||0;
+const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let counter=0;
+let accessoryCounter=0;
+const ARCHIVE_KEY='preventivi-olivi-archivio-v1';
+const statusLabels={salvato:'Solo salvato',inviato:'Inviato',accettato:'Accettato',rifiutato:'Rifiutato',modificato:'Modificato'};
+let currentQuoteId=null,currentQuoteNumber='',lastSummary={totale:0,piante:0};
+let currentStep=1;
+function showStep(step){
+  currentStep=Math.max(1,Math.min(6,Number(step)||1));
+  document.querySelectorAll('.step-panel').forEach(x=>x.classList.toggle('active',Number(x.dataset.step)===currentStep));
+  document.querySelectorAll('.wizard-tab').forEach(x=>x.classList.toggle('active',Number(x.dataset.goto)===currentStep));
+  document.getElementById('indietro').style.visibility=currentStep===1?'hidden':'visible';document.getElementById('avanti').style.visibility=currentStep===6?'hidden':'visible';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function addRow(d={}){
+  const tr=document.createElement('tr'); tr.dataset.id=++counter;
+  const tipo=d.tipo||'', c=categorie[tipo];
+  tr.innerHTML=`<td data-label="Intervento"><select class="tipo"><option value="">Seleziona categoria</option>${Object.keys(categorie).map(k=>`<option ${k===tipo?'selected':''}>${k}</option>`).join('')}</select><div class="hint fascia">${c?`Fascia: ${c.min}–${c.max} €`:'Seleziona una categoria per vedere la fascia'}</div></td><td data-label="Piante"><input class="q num" type="number" min="0" step="1" placeholder="N." value="${d.q??''}"></td><td data-label="€/pianta"><input class="p num" type="number" min="0" step="1" placeholder="€" value="${d.p??''}"></td><td data-label="Min/pianta"><input class="m num" type="number" min="0" step="1" placeholder="Min" value="${d.m??''}"></td><td data-label="Totale" class="money subt">0,00 €</td><td><button class="danger no-print" title="Elimina">✕</button></td>`;
+  document.getElementById('righe').appendChild(tr);
+  tr.querySelector('.tipo').addEventListener('change',e=>{const x=categorie[e.target.value];tr.querySelector('.fascia').textContent=x?`Fascia: ${x.min}–${x.max} €`:'Seleziona una categoria per vedere la fascia';calc()});
+  tr.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));
+  tr.querySelector('.danger').onclick=()=>{tr.remove();calc()}; calc();
+}
+function values(){return [...document.querySelectorAll('#righe tr')].map(tr=>({tipo:tr.querySelector('.tipo').value,q:Number(tr.querySelector('.q').value)||0,p:Number(tr.querySelector('.p').value)||0,m:Number(tr.querySelector('.m').value)||0}));}
+function addAccessoryRow(d={}){
+  const tr=document.createElement('tr');tr.dataset.id=++accessoryCounter;
+  tr.innerHTML=`<td data-label="Voce"><input class="ad" placeholder="Es. sopralluogo, telefonate" value="${esc(d.descrizione||'')}"></td><td data-label="Minuti"><input class="am num" type="number" min="0" step="5" placeholder="Min" value="${d.minuti??''}"></td><td data-label="Frequenza"><select class="af"><option value="">Seleziona</option><option value="once" ${d.frequenza==='once'?'selected':''}>Una volta</option><option value="day" ${d.frequenza==='day'?'selected':''}>Ogni giorno</option></select></td><td data-label="Totale" class="money at">0 min</td><td><button class="danger no-print" title="Elimina">✕</button></td>`;
+  document.getElementById('righeAccessorie').appendChild(tr);tr.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',calc));tr.querySelector('.af').addEventListener('change',calc);tr.querySelector('.danger').onclick=()=>{tr.remove();calc()};calc();
+}
+function accessoryValues(){return [...document.querySelectorAll('#righeAccessorie tr')].map(tr=>({descrizione:tr.querySelector('.ad').value,minuti:Number(tr.querySelector('.am').value)||0,frequenza:tr.querySelector('.af').value}));}
+function calculateAccessories(pruningHours){
+  const daily=num('oreGiornaliere'),days=pruningHours&&daily>0?Math.ceil(pruningHours/daily):0;
+  const dailyMinutes=num('viaggioMin')+num('preparazioneMin')+num('pauseMin')+num('manutenzioneMin')+num('chiusuraMin');
+  let customMinutes=0;[...document.querySelectorAll('#righeAccessorie tr')].forEach(tr=>{const m=Number(tr.querySelector('.am').value)||0,total=m*(tr.querySelector('.af').value==='day'?days:1);tr.querySelector('.at').textContent=total+' min';customMinutes+=total});
+  const minutes=dailyMinutes*days+customMinutes;document.getElementById('giorniLavoro').value=days||'';document.getElementById('accessorieCalcolate').value=minutes?(minutes/60).toFixed(2):'';return {days,hours:minutes/60,minutes};
+}
+function calc(){
+  let pot=0,piante=0,minuti=0; [...document.querySelectorAll('#righe tr')].forEach(tr=>{const q=Number(tr.querySelector('.q').value)||0,p=Number(tr.querySelector('.p').value)||0,m=Number(tr.querySelector('.m').value)||0;const sub=q*p;tr.querySelector('.subt').textContent=euro(sub);pot+=sub;piante+=q;minuti+=q*m});
+  const ramPrice=num('ramaglie'),ram=ramPrice*piante,trasferta=num('trasferta'),altri=num('altri'),sconto=num('sconto'),terrainBase=pot+ram+trasferta+altri,maggiorazione=document.getElementById('pendenza').checked?terrainBase*.20:0,extra=ram+trasferta+altri+maggiorazione-sconto;
+  const potHours=minuti/60,accessory=calculateAccessories(potHours),imponibile=Math.max(0,pot+extra), iva=document.getElementById('iva').checked?imponibile*.22:0, totale=imponibile+iva, ore=potHours+accessory.hours, resa=ore?imponibile/ore:0, goal=num('obiettivo');
+  document.getElementById('totPotatura').textContent=euro(pot);document.getElementById('totExtra').textContent=euro(extra);document.getElementById('totIva').textContent=euro(iva);document.getElementById('rigaIva').hidden=!document.getElementById('iva').checked;document.getElementById('totale').textContent=euro(totale);document.getElementById('totPiante').textContent=piante;document.getElementById('totOre').textContent=ore.toLocaleString('it-IT',{maximumFractionDigits:1})+' h';document.getElementById('resa').textContent=euro(resa)+'/h';
+  const box=document.getElementById('rateBox'),msg=document.getElementById('rateMsg'),mancante=goal?Math.max(0,goal*ore-imponibile):0,aumentoUnit=piante?mancante/piante:0,prezzoMedioAttuale=piante?pot/piante:0,prezzoMedioMin=Math.ceil(prezzoMedioAttuale+aumentoUnit),gruppi=values().filter(x=>x.q).length;
+  box.className='rate '+(!goal?'warn':resa>=goal?'good':resa>=goal*.9?'warn':'bad');msg.textContent=!piante?'Inserisci almeno un gruppo di piante.':!goal?'Inserisci l’obiettivo minimo orario per verificare la resa.':resa>=goal?`Obiettivo di ${euro(goal)}/h raggiunto con margine di ${euro(resa-goal)}/h.`:gruppi===1?`Per raggiungere l'obiettivo chiedi almeno ${euro(prezzoMedioMin)} a pianta (+${euro(Math.ceil(aumentoUnit))} a pianta).`:`Aumenta mediamente di ${euro(Math.ceil(aumentoUnit))} ogni pianta; prezzo medio minimo ${euro(prezzoMedioMin)} a pianta.`;document.getElementById('rateBar').style.width=goal?Math.min(100,resa/goal*100)+'%':'0%';
+  document.getElementById('consiglio').textContent=!goal?'Inserisci l’obiettivo minimo €/h per ottenere il prezzo consigliato.':resa<goal&&piante?`Totale minimo consigliato: ${euro(goal*ore)}. Aumento complessivo necessario: ${euro(mancante)}.`:`Il controllo comprende ${potHours.toLocaleString('it-IT',{maximumFractionDigits:1})} ore di potatura e ${accessory.hours.toLocaleString('it-IT',{maximumFractionDigits:2})} ore accessorie distribuite su ${accessory.days} giorni.`;
+  lastSummary={totale,piante,ore,resa};
+  const detail={pot,ramPrice,ram,trasferta,altri,sconto,maggiorazione,extra,imponibile,iva,totale,piante,potHours,accessoryHours:accessory.hours,totalHours:ore,potDays:accessory.days,accessoryDays:accessory.hours?Math.max(1,accessory.days):0,totalDays:Math.max(accessory.days,accessory.hours?1:0),resa};
+  updateText(detail);renderPrint(detail);
+}
+function updateText(t){
+  const lines=values().filter(x=>x.q).map(x=>`• ${x.tipo.replace('OLIVETO — ','').replace('GIARDINO — ','')}: ${x.q} × ${euro(x.p)} = ${euro(x.q*x.p)}`);
+  const ivaOn=document.getElementById('iva').checked,telefono=document.getElementById('telefono').value,email=document.getElementById('email').value,extraLines=[t.trasferta?`Trasferta: ${euro(t.trasferta)}`:'',t.altri?`Altri costi: ${euro(t.altri)}`:'',t.maggiorazione?`Maggiorazione terreno 20%: ${euro(t.maggiorazione)}`:'',t.sconto?`Sconto: -${euro(t.sconto)}`:''].filter(Boolean).join('\n');
+  document.getElementById('anteprima').textContent=`PREVENTIVO POTATURA OLIVI\nCliente: ${document.getElementById('cliente').value||'—'}${telefono?`\nTelefono: ${telefono}`:''}${email?`\nEmail: ${email}`:''}\nLocalità: ${document.getElementById('luogo').value||'—'}\nData: ${formatDate(document.getElementById('data').value)}\n\nLAVORAZIONI — POTATURA\n${lines.join('\n')||'Nessuna lavorazione inserita'}\n\nGESTIONE RAMAGLIE\n${ramaglieLabel()}: ${t.piante} × ${euro(t.ramPrice)} = ${euro(t.ram)}${extraLines?`\n\nALTRE VOCI\n${extraLines}`:''}\n\nTEMPISTICHE\nPotatura: ${fmtHours(t.potHours)} — ${fmtDays(t.potDays)}\nAccessori: ${fmtHours(t.accessoryHours)} — ${fmtDays(t.accessoryDays)}\nTotale: ${fmtHours(t.totalHours)} — ${fmtDays(t.totalDays)}${ivaOn?`\n\nImponibile: ${euro(t.imponibile)}\nIVA 22%: ${euro(t.iva)}`:''}\n\nTOTALE PREVENTIVO: ${euro(t.totale)}\n\nNote: ${document.getElementById('note').value}`;
+}
+function ramaglieLabel(){const s=document.getElementById('ramaglie');return s.value===''?'Da definire':s.options[s.selectedIndex].text.replace(/\s+—\s+\d+\s*€$/,'')}
+function fmtHours(n){return `${Number(n||0).toLocaleString('it-IT',{maximumFractionDigits:2})} ore`}
+function fmtDays(n){return `${Number(n||0).toLocaleString('it-IT',{maximumFractionDigits:1})} ${Number(n)===1?'giorno':'giorni'}`}
+function renderPrint(t){
+  const rows=values().filter(x=>x.q).map(x=>`<tr><td>${esc(x.tipo.replace('OLIVETO — ','').replace('GIARDINO — ',''))}</td><td>${x.q}</td><td>${euro(x.p)}</td><td>${euro(x.q*x.p)}</td></tr>`).join(''),telefono=document.getElementById('telefono').value,email=document.getElementById('email').value;
+  const ivaOn=document.getElementById('iva').checked, cliente=esc(document.getElementById('cliente').value||'—'),luogo=esc(document.getElementById('luogo').value||'—'),note=esc(document.getElementById('note').value).replace(/\n/g,'<br>'),contacts=`${telefono?`<b>Telefono</b><span>${esc(telefono)}</span>`:''}${email?`<b>Email</b><span>${esc(email)}</span>`:''}`;
+  const adjustments=`${t.trasferta?`<div class="line"><span>Trasferta</span><b>${euro(t.trasferta)}</b></div>`:''}${t.altri?`<div class="line"><span>Altri costi</span><b>${euro(t.altri)}</b></div>`:''}${t.maggiorazione?`<div class="line"><span>Maggiorazione terreno 20%</span><b>${euro(t.maggiorazione)}</b></div>`:''}${t.sconto?`<div class="line"><span>Sconto</span><b>− ${euro(t.sconto)}</b></div>`:''}`;
+  document.getElementById('printQuote').innerHTML=`<div class="print-head"><div><h1 class="print-title">Preventivo potatura olivi</h1><div>Intervento di potatura e gestione della chioma</div></div><b>${esc(document.getElementById('numeroPrev').textContent)}</b></div><div class="print-meta"><b>Cliente</b><span>${cliente}</span>${contacts}<b>Località</b><span>${luogo}</span><b>Data</b><span>${formatDate(document.getElementById('data').value)}</span></div><h2>Lavorazioni — Potatura</h2><table class="print-table"><thead><tr><th>Nome</th><th>Quantità</th><th>Prezzo unitario</th><th>Totale</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Nessuna lavorazione inserita</td></tr>'}</tbody></table><h2 style="margin-top:22px">Gestione ramaglie</h2><table class="print-table"><thead><tr><th>Nome</th><th>Quantità</th><th>Prezzo unitario</th><th>Totale</th></tr></thead><tbody><tr><td>${esc(ramaglieLabel())}</td><td>${t.piante}</td><td>${euro(t.ramPrice)}</td><td>${euro(t.ram)}</td></tr></tbody></table>${adjustments?`<h2 style="margin-top:22px">Altre voci economiche</h2><div class="print-totals" style="margin-top:0">${adjustments}</div>`:''}<h2 style="margin-top:22px">Tempistiche stimate</h2><table class="print-table"><thead><tr><th>Attività</th><th>Ore</th><th>Giorni</th></tr></thead><tbody><tr><td>Potatura</td><td>${fmtHours(t.potHours)}</td><td>${fmtDays(t.potDays)}</td></tr><tr><td>Tempi accessori</td><td>${fmtHours(t.accessoryHours)}</td><td>${fmtDays(t.accessoryDays)}</td></tr><tr><td><b>Totale</b></td><td><b>${fmtHours(t.totalHours)}</b></td><td><b>${fmtDays(t.totalDays)}</b></td></tr></tbody></table><div class="print-totals">${ivaOn?`<div class="line"><span>Imponibile</span><b>${euro(t.imponibile)}</b></div><div class="line"><span>IVA 22%</span><b>${euro(t.iva)}</b></div>`:''}<div class="line print-total"><span>Totale preventivo</span><b>${euro(t.totale)}</b></div></div>${note?`<div class="print-notes"><b>Condizioni e note</b><br>${note}</div>`:''}`;
+}
+function formatDate(v){if(!v)return '—';const [y,m,d]=v.split('-');return `${d}/${m}/${y}`}
+function state(){return {cliente:document.getElementById('cliente').value,telefono:document.getElementById('telefono').value,email:document.getElementById('email').value,luogo:document.getElementById('luogo').value,data:document.getElementById('data').value,stato:document.getElementById('stato').value,righe:values(),ramaglie:document.getElementById('ramaglie').value,trasferta:num('trasferta'),altri:num('altri'),sconto:num('sconto'),obiettivo:num('obiettivo'),oreGiornaliere:num('oreGiornaliere'),viaggioMin:num('viaggioMin'),preparazioneMin:num('preparazioneMin'),pauseMin:num('pauseMin'),manutenzioneMin:num('manutenzioneMin'),chiusuraMin:num('chiusuraMin'),righeAccessorie:accessoryValues(),iva:document.getElementById('iva').checked,pendenza:document.getElementById('pendenza').checked,note:document.getElementById('note').value}}
+function load(s){if(!s)return;['cliente','telefono','email','luogo','data','ramaglie','trasferta','altri','sconto','obiettivo','oreGiornaliere','viaggioMin','preparazioneMin','pauseMin','manutenzioneMin','chiusuraMin','note'].forEach(k=>{document.getElementById(k).value=s[k]??''});document.getElementById('stato').value=s.stato||'salvato';document.getElementById('iva').checked=!!s.iva;document.getElementById('pendenza').checked=!!s.pendenza;document.getElementById('righe').innerHTML='';(s.righe?.length?s.righe:[{}]).forEach(addRow);document.getElementById('righeAccessorie').innerHTML='';(s.righeAccessorie||[]).forEach(addAccessoryRow);calc()}
+function getArchive(){try{return JSON.parse(localStorage.getItem(ARCHIVE_KEY))||[]}catch(e){return []}}
+function putArchive(items){localStorage.setItem(ARCHIVE_KEY,JSON.stringify(items))}
+function newQuoteNumber(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `PREV-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`}
+function saveCurrent(){
+  const items=getArchive(),now=new Date().toISOString(),data=state();
+  if(!currentQuoteId){currentQuoteId='q-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);currentQuoteNumber=newQuoteNumber();document.getElementById('numeroPrev').textContent=currentQuoteNumber}
+  const old=items.find(x=>x.id===currentQuoteId),record={id:currentQuoteId,numero:currentQuoteNumber,status:data.stato||'salvato',createdAt:old?.createdAt||now,updatedAt:now,total:lastSummary.totale,piante:lastSummary.piante,data};
+  const idx=items.findIndex(x=>x.id===currentQuoteId);if(idx>=0)items[idx]=record;else items.unshift(record);putArchive(items);renderArchive();return record;
+}
+function openQuote(id){const x=getArchive().find(q=>q.id===id);if(!x)return;currentQuoteId=x.id;currentQuoteNumber=x.numero;document.getElementById('numeroPrev').textContent=x.numero;load({...x.data,stato:x.status});showStep(1)}
+function changeQuoteStatus(id,status){const items=getArchive(),x=items.find(q=>q.id===id);if(!x)return;x.status=status;x.data.stato=status;x.updatedAt=new Date().toISOString();putArchive(items);if(currentQuoteId===id)document.getElementById('stato').value=status;renderArchive()}
+function deleteQuote(id){if(!confirm('Eliminare definitivamente questo preventivo dall’archivio?'))return;putArchive(getArchive().filter(q=>q.id!==id));if(currentQuoteId===id){currentQuoteId=null;currentQuoteNumber=newQuoteNumber();document.getElementById('numeroPrev').textContent=currentQuoteNumber}renderArchive()}
+function renderArchive(){
+  const q=(document.getElementById('cercaArchivio').value||'').toLowerCase(),filter=document.getElementById('filtroStato').value;let items=getArchive().filter(x=>(!filter||x.status===filter)&&(!q||`${x.numero} ${x.data.cliente||''} ${x.data.luogo||''}`.toLowerCase().includes(q)));
+  const el=document.getElementById('archivio');if(!items.length){el.innerHTML='<div class="archive-empty">Nessun preventivo trovato.</div>';return}
+  el.innerHTML=items.map(x=>`<div class="archive-item"><div class="archive-top"><div><div class="archive-title">${esc(x.data.cliente||'Cliente non indicato')}</div><div class="archive-sub">${esc(x.numero)} · ${esc(x.data.luogo||'Località non indicata')}<br>Aggiornato ${new Date(x.updatedAt).toLocaleString('it-IT')}</div></div><b>${euro(x.total)}</b></div><div class="archive-actions"><select class="archive-status" onchange="changeQuoteStatus('${x.id}',this.value)">${Object.entries(statusLabels).map(([v,l])=>`<option value="${v}" ${x.status===v?'selected':''}>${l}</option>`).join('')}</select><button class="primary" onclick="openQuote('${x.id}')">Apri e modifica</button><button class="danger" onclick="deleteQuote('${x.id}')">Elimina</button></div></div>`).join('');
+}
+document.getElementById('aggiungi').onclick=()=>addRow();
+document.getElementById('aggiungiAccessoria').onclick=()=>addAccessoryRow();
+['cliente','telefono','email','luogo','data','stato','ramaglie','trasferta','altri','sconto','obiettivo','oreGiornaliere','viaggioMin','preparazioneMin','pauseMin','manutenzioneMin','chiusuraMin','iva','pendenza','note'].forEach(id=>document.getElementById(id).addEventListener(['stato','ramaglie','iva','pendenza'].includes(id)?'change':'input',calc));
+document.getElementById('stampa').onclick=()=>{if(window.Android&&typeof window.Android.printQuote==='function')window.Android.printQuote();else window.print()};
+document.getElementById('copia').onclick=async()=>{await navigator.clipboard.writeText(document.getElementById('anteprima').textContent);const b=document.getElementById('copia'),old=b.textContent;b.textContent='Copiato ✓';setTimeout(()=>b.textContent=old,1400)};
+document.getElementById('salva').onclick=()=>{saveCurrent();const b=document.getElementById('salva'),old=b.textContent;b.textContent='Salvato ✓';setTimeout(()=>b.textContent=old,1400)};
+document.getElementById('azzera').onclick=()=>{if(confirm('Creare un nuovo preventivo? Quello corrente resta disponibile solo se è stato salvato.'))location.reload()};
+document.getElementById('cercaArchivio').addEventListener('input',renderArchive);document.getElementById('filtroStato').addEventListener('change',renderArchive);
+document.querySelectorAll('.wizard-tab').forEach(x=>x.addEventListener('click',()=>showStep(x.dataset.goto)));document.getElementById('indietro').onclick=()=>showStep(currentStep-1);document.getElementById('avanti').onclick=()=>showStep(currentStep+1);
+currentQuoteNumber=newQuoteNumber();document.getElementById('numeroPrev').textContent=currentQuoteNumber;addRow();renderArchive();showStep(1);
+</script>
+</body>
+</html>
